@@ -1,6 +1,6 @@
 export const INITIAL_DB = {
   meta: {
-    versao: '1.0.0-homologacao',
+    versao: '2.0.0-homologacao',
     orgao: { codigo: '001', sigla: 'ALEPE', nome: 'Assembleia Legislativa do Estado' }
   },
   usuarios: [
@@ -28,7 +28,7 @@ export const INITIAL_DB = {
       nome: 'Paulo Henrique',
       cargo: 'Coordenador de TI',
       perfil: 'CONSIGNATARIO',
-      perfilLabel: 'Responsável de Setor (Aceite de Termos)',
+      perfilLabel: 'Responsável de Setor (Solicitante / Aceite)',
       ugPadraoId: 'ug-1'
     }
   ],
@@ -66,7 +66,7 @@ export const INITIAL_DB = {
     { codigo: '142129200', nome: 'Bens Móveis em Almoxarifado (Conta Transitória)', vidaUtilAnos: 0, taxaDepreciacaoAnual: 0, saldoAnteriorNov2026: 0.00 }
   ],
   intervalosPatrimoniais: [
-    { id: 'int-1', ugId: 'ug-1', tipo: 'EMPLAQUETADO', prefixo: '', inicio: 1, fim: 499999, ultimoUsado: 1004, obrigatorio: true },
+    { id: 'int-1', ugId: 'ug-1', tipo: 'EMPLAQUETADO', prefixo: '', inicio: 1, fim: 499999, ultimoUsado: 1005, obrigatorio: true },
     { id: 'int-2', ugId: 'ug-1', tipo: 'CONTROLADO', prefixo: 'CTRL-', inicio: 700000, fim: 799999, ultimoUsado: 700002, obrigatorio: false },
     { id: 'int-3', ugId: 'ug-1', tipo: 'BIBLIOGRAFICO', prefixo: 'B', inicio: 520000, fim: 599999, ultimoUsado: 520000, obrigatorio: true }
   ],
@@ -117,6 +117,55 @@ export const INITIAL_DB = {
     { id: 'forn-2', cnpj: '12.450.910/0001-33', razaoSocial: 'Norte Office Mobiliário Corporativo S.A.', cidade: 'Olinda/PE' },
     { id: 'forn-3', cnpj: '33.102.889/0001-77', razaoSocial: 'Energia Segura Equipamentos Elétricos Ltda', cidade: 'Recife/PE' }
   ],
+  orgaosExternos: [
+    { id: 'org-ext-1', cnpj: '09.771.230/0001-18', nome: 'Associação Beneficente Educação e Cidadania', sigla: 'ABEC', cidade: 'Recife/PE' },
+    { id: 'org-ext-2', cnpj: '10.572.048/0001-28', nome: 'Secretaria Estadual de Administração — Central de Bens', sigla: 'SAD-PE', cidade: 'Recife/PE' }
+  ],
+  roteirosBaixa: [
+    {
+      tipoBaixa: 'DOACAO',
+      nome: 'Roteiro Padrão para Doação (Decreto 99.658/90)',
+      etapas: [
+        'Selecionar bens inservíveis/ociosos para baixa',
+        'Emitir laudo técnico de avaliação e classificação',
+        'Instruir processo administrativo e termo de doação',
+        'Autorização formal da Diretoria Administrativa',
+        'Assinatura do Termo de Baixa e entrega ao donatário',
+        'Contabilização e arquivo do processo'
+      ]
+    },
+    {
+      tipoBaixa: 'INUTILIZACAO',
+      nome: 'Roteiro Padrão para Inutilização / Descarte Ecológico',
+      etapas: [
+        'Vistoria técnica comprovando inviabilidade econômica (>50%)',
+        'Retirada de peças/componentes aproveitáveis',
+        'Lavratura do Termo de Inutilização',
+        'Autorização da autoridade competente',
+        'Destinação ambientalmente adequada e baixa contábil'
+      ]
+    },
+    {
+      tipoBaixa: 'ALIENACAO_VENDA',
+      nome: 'Roteiro Padrão para Alienação / Leilão',
+      etapas: [
+        'Agrupamento de lotes antieconômicos/irrecuperáveis',
+        'Avaliação de mercado por comissão especial',
+        'Homologação do procedimento licitatório/leilão',
+        'Comprovação de recolhimento financeiro e baixa'
+      ]
+    },
+    {
+      tipoBaixa: 'FURTO_ROUBO',
+      nome: 'Roteiro Padrão para Extravio / Furto / Roubo',
+      etapas: [
+        'Registro de Boletim de Ocorrência e comunicação imediata',
+        'Abertura de Sindicância / Processo de Apuração',
+        'Parecer conclusivo sobre responsabilidade ou ressarcimento',
+        'Autorização de descarga patrimonial'
+      ]
+    }
+  ],
   bens: [
     {
       id: 'bem-1',
@@ -133,9 +182,12 @@ export const INITIAL_DB = {
       status: 'UTILIZADO',
       situacaoFisica: 'BOM',
       valorAquisicao: 7850.00,
+      depreciacaoAcumulada: 130.83,
       dataAquisicao: '2026-10-15',
       dataContabilizacao: '2026-10-18',
       competenciaEntrada: '202610',
+      competenciaBaixa: null,
+      statusAnteriorBaixa: null,
       notaFiscal: 'NF-44910',
       empenho: '2026NE000412',
       fornecedorNome: 'Acesso Informática e Soluções Ltda',
@@ -169,9 +221,12 @@ export const INITIAL_DB = {
       status: 'UTILIZADO',
       situacaoFisica: 'BOM',
       valorAquisicao: 2490.00,
+      depreciacaoAcumulada: 0,
       dataAquisicao: '2026-11-05',
       dataContabilizacao: '2026-11-06',
       competenciaEntrada: '202611',
+      competenciaBaixa: null,
+      statusAnteriorBaixa: null,
       notaFiscal: 'NF-45102',
       empenho: '2026NE000518',
       fornecedorNome: 'Acesso Informática e Soluções Ltda',
@@ -201,9 +256,12 @@ export const INITIAL_DB = {
       status: 'DISPONIVEL',
       situacaoFisica: 'BOM',
       valorAquisicao: 1650.00,
+      depreciacaoAcumulada: 0,
       dataAquisicao: '2026-12-02',
       dataContabilizacao: '2026-12-02',
       competenciaEntrada: '202612',
+      competenciaBaixa: null,
+      statusAnteriorBaixa: null,
       notaFiscal: 'NF-8821',
       empenho: '2026NE000601',
       fornecedorNome: 'Norte Office Mobiliário Corporativo S.A.',
@@ -232,9 +290,12 @@ export const INITIAL_DB = {
       status: 'UTILIZADO',
       situacaoFisica: 'BOM',
       valorAquisicao: 4200.00,
+      depreciacaoAcumulada: 0,
       dataAquisicao: '2026-12-04',
       dataContabilizacao: '2026-12-04',
       competenciaEntrada: '202612',
+      competenciaBaixa: null,
+      statusAnteriorBaixa: null,
       notaFiscal: 'TERMO-DOA-09/2026',
       empenho: 'EXTRA-ORÇAMENTÁRIO',
       fornecedorNome: 'Energia Segura Equipamentos Elétricos Ltda',
@@ -247,6 +308,42 @@ export const INITIAL_DB = {
       observacoes: [],
       historico: [
         { data: '2026-12-04T15:40:00', evento: 'Tombamento / Doação', detalhe: 'Incorporação Extra-Orçamentária na UL-003', usuario: 'Davi Salles' }
+      ]
+    },
+    {
+      id: 'bem-5',
+      numeroPatrimonial: '001005',
+      numeroAntigo: 'ANT-3302',
+      ugId: 'ug-1',
+      ulId: 'ul-2',
+      detentor: 'Paulo Henrique',
+      materialCodigo: '100010395',
+      materialNome: 'MICROCOMPUTADOR PORTÁTIL (NOTEBOOK)',
+      contaContabil: '142123500',
+      tipoBem: 'PROPRIO_CONTABILIZADO',
+      tipoAquisicao: 'COMPRA',
+      status: 'EXTRAVIADO',
+      situacaoFisica: 'BOM',
+      valorAquisicao: 5400.00,
+      depreciacaoAcumulada: 90.00,
+      dataAquisicao: '2026-10-10',
+      dataContabilizacao: '2026-10-10',
+      competenciaEntrada: '202610',
+      competenciaBaixa: null,
+      statusAnteriorBaixa: null,
+      notaFiscal: 'NF-44800',
+      empenho: '2026NE000390',
+      fornecedorNome: 'Acesso Informática e Soluções Ltda',
+      garantiaAte: '2028-10-10',
+      caracteristicas: {
+        'Marca': 'Lenovo',
+        'Modelo': 'ThinkPad T14',
+        'Número de Série': 'PF-44109-LN'
+      },
+      observacoes: [],
+      historico: [
+        { data: '2026-10-10T09:00:00', evento: 'Tombamento / Entrada', detalhe: 'Entrada via NF-44800', usuario: 'Davi Salles' },
+        { data: '2026-11-28T17:00:00', evento: 'Modificação de Status', detalhe: 'Marcado como EXTRAVIADO na conferência prévia (disponível para teste de localização no Inventário)', usuario: 'Manuella Costa' }
       ]
     }
   ],
@@ -272,6 +369,47 @@ export const INITIAL_DB = {
       motivoRecusa: null
     }
   ],
+  requisicoes: [
+    {
+      id: 'req-1',
+      numero: 'REQ-2026-0001',
+      ugId: 'ug-1',
+      ulSolicitanteId: 'ul-2',
+      solicitante: 'Paulo Henrique',
+      dataSolicitacao: '2026-12-07',
+      materialCodigo: '100011326',
+      materialNome: 'CADEIRA GIRATÓRIA ERGONÔMICA COM BRAÇOS',
+      quantidadeSolicitada: 2,
+      quantidadeAtendida: 0,
+      status: 'AGUARDANDO_ATENDIMENTO',
+      requisicaoOrigemNumero: null,
+      observacao: 'Novos postos de atendimento da equipe de suporte COTIC',
+      dataAtendimento: null,
+      atendidoPor: null,
+      patrimoniosVinculados: [],
+      transferenciaGeradaTermo: null
+    }
+  ],
+  comissoesInventario: [
+    {
+      id: 'com-1',
+      codigo: 'COM-2026-01',
+      ugId: 'ug-1',
+      nome: 'Comissão Permanente de Inventário Anual 2026',
+      processo: '2026.00419-8',
+      portaria: 'Portaria DGPAT nº 142/2026',
+      dataFormacao: '2026-11-15',
+      dataExtincao: '',
+      integrantes: [
+        { nome: 'Manuella Costa', presidente: true },
+        { nome: 'Alexandre Lima', presidente: false },
+        { nome: 'Davi Salles', presidente: false }
+      ]
+    }
+  ],
+  inventarios: [],
+  baixas: [],
+  depreciacoesProcessadas: [],
   auditLogs: [
     {
       id: 'log-1',
